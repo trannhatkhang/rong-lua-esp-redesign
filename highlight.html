@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="vi" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Highlight — Rồng Lửa ESP</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    @keyframes heroFadeUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes cardReveal {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .hero-stagger-1 { animation: heroFadeUp 220ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .hero-stagger-2 { animation: heroFadeUp 220ms cubic-bezier(0.22, 1, 0.36, 1) 60ms both; }
+    .card-reveal { animation: cardReveal 220ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .crest-sheen { position: relative; overflow: hidden; }
+    .crest-sheen::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(115deg, transparent 30%, rgba(255, 250, 249, 0.32) 50%, transparent 70%);
+      transform: translateX(-130%);
+      transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+    .group:hover .crest-sheen::after,
+    .crest-sheen:hover::after {
+      transform: translateX(130%);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .hero-stagger-1, .hero-stagger-2, .card-reveal { animation: none !important; }
+      .crest-sheen::after { display: none; transition: none !important; }
+      .hl-card, .hl-card img, .featured-hl img, .play-badge { transition: none !important; }
+    }
+  </style>
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+    <!-- Shared App Shell Header (verbatim parity with Trang Chủ) -->
+    <header class="sticky top-0 z-30 border-b border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest">
+      <div class="max-w-[1200px] mx-auto px-gutter-md lg:px-page-margin h-16 flex items-center justify-between gap-gutter-md">
+        <a href="index.html" class="group flex items-center gap-gutter-sm shrink-0">
+          <span class="crest-sheen inline-block w-9 h-9 rounded-sm border border-light-outline-variant dark:border-dark-outline-variant shrink-0">
+            <img src="assets/logochinhmoinhat.jpg" alt="Logo Rồng Lửa ESP" class="w-full h-full object-cover">
+          </span>
+          <span data-design-text-token="title-md" class="font-title text-title-md text-light-primary dark:text-dark-primary tracking-wide uppercase">RỒNG LỬA ESP</span>
+        </a>
+
+        <nav class="hidden md:flex items-center gap-gutter-lg" aria-label="Điều hướng chính">
+          <a href="index.html" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface uppercase transition-colors duration-state-change">Trang Chủ</a>
+          <a href="index.html#leaders" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface uppercase transition-colors duration-state-change">Lãnh Đạo</a>
+          <a href="index.html#army" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface uppercase transition-colors duration-state-change">Quân Đoàn</a>
+          <a href="index.html" data-design-text-token="label-lg" class="font-label text-label-lg text-light-primary dark:text-dark-primary uppercase">Highlight</a>
+          <a href="thanh-tich.html" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface uppercase transition-colors duration-state-change">Thành Tích</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm">
+          <a href="gia-nhap.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-lg uppercase tracking-wider transition-colors duration-state-change ease-state-change hover:bg-light-primary dark:hover:bg-dark-primary dark:hover:text-dark-on-primary">
+            <span data-design-text-token="label-lg">Gia Nhập</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main id="top" class="flex-1">
+      <!-- Page Header + Filter Chips -->
+      <section class="border-b border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-gutter-xl">
+        <div class="max-w-[1200px] mx-auto px-gutter-md lg:px-page-margin flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
+          <div class="hero-stagger-1 flex flex-col gap-gutter-xs">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-title-md text-light-primary dark:text-dark-primary" aria-hidden="true">play_circle</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary dark:text-dark-primary uppercase tracking-widest">KHOẢNH KHẮC ĐẤU TRƯỜNG</span>
+            </div>
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface dark:text-dark-on-surface uppercase">HIGHLIGHT RỒNG LỬA</h1>
+          </div>
+
+          <div class="hero-stagger-2 flex flex-wrap items-center gap-gutter-sm" role="group" aria-label="Lọc video highlight">
+            <button type="button" data-cat="all" aria-pressed="true" class="hl-chip px-4 py-1.5 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-lg transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Tất cả (6)</span>
+            </button>
+            <button type="button" data-cat="Clutch" aria-pressed="false" class="hl-chip px-4 py-1.5 rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface font-label text-label-lg hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Clutch</span>
+            </button>
+            <button type="button" data-cat="Sniper" aria-pressed="false" class="hl-chip px-4 py-1.5 rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface font-label text-label-lg hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Sniper</span>
+            </button>
+            <button type="button" data-cat="Booyah" aria-pressed="false" class="hl-chip px-4 py-1.5 rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface font-label text-label-lg hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Booyah</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Featured Highlight -->
+      <section class="py-gutter-xl border-b border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest">
+        <div class="max-w-[1200px] mx-auto px-gutter-md lg:px-page-margin">
+          <article class="featured-hl group rounded-md overflow-hidden border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container grid grid-cols-1 lg:grid-cols-12 transition-colors duration-state-change hover:border-light-primary dark:hover:border-dark-primary">
+            <div class="lg:col-span-7 relative overflow-hidden">
+              <img src="assets/lineuphdpl3.jpg" alt="Pha clutch bo cuối Khu Quân Sự" class="w-full h-72 lg:h-96 object-cover transition-transform duration-surface-enter group-hover:scale-[1.04]">
+              <div class="play-badge absolute bottom-4 left-4 px-3 py-1 rounded bg-light-surface-container-lowest/90 dark:bg-dark-surface-container-lowest/90 border border-light-outline-variant dark:border-dark-outline-variant flex items-center gap-2 transition-[transform,border-color,background-color] duration-state-change group-hover:scale-105 group-hover:border-light-primary dark:group-hover:border-dark-primary">
+                <span class="material-symbols-outlined text-title-md text-light-primary dark:text-dark-primary" aria-hidden="true">play_arrow</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface tabular-nums">02:45</span>
+              </div>
+            </div>
+            <div class="lg:col-span-5 p-gutter-lg lg:p-gutter-xl flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-sm">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary dark:text-dark-primary uppercase tracking-wider">HIGHLIGHT NỔI BẬT</span>
+                <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface">KAWM &amp; DELIMA — Pha Lật Kèo 2v4 Bo Cuối Khu Quân Sự</h2>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+                  Phối hợp bom khói và đẩy cánh chuẩn xác giúp Rồng Lửa ESP giữ trọn Booyah trong trận chung kết tuần.
+                </p>
+              </div>
+              <div class="pt-gutter-md border-t border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">12.4K LƯỢT XEM</span>
+                <button type="button" class="inline-flex items-center gap-2 px-4 py-2 rounded bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary dark:hover:bg-dark-primary dark:hover:text-dark-on-primary">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">play_arrow</span>
+                  <span data-design-text-token="label-lg">Xem Clip</span>
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Highlight Grid -->
+      <section class="py-gutter-xl lg:py-section bg-light-surface dark:bg-dark-surface">
+        <div class="max-w-[1200px] mx-auto px-gutter-md lg:px-page-margin grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-md items-stretch">
+          <article data-cat="Sniper" class="hl-card group h-full rounded-md overflow-hidden border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container flex flex-col transition-[background-color,border-color] duration-state-change hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high hover:border-light-primary dark:hover:border-dark-primary">
+            <div class="relative overflow-hidden">
+              <img src="assets/tquy.jpg" alt="TRQUY bắn tỉa" class="w-full h-48 object-cover transition-transform duration-surface-enter group-hover:scale-[1.04]">
+              <span class="play-badge absolute bottom-2.5 right-2.5 w-8 h-8 rounded-full bg-light-surface-container-lowest/90 dark:bg-dark-surface-container-lowest/90 border border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-center transition-[transform,border-color,background-color] duration-state-change group-hover:scale-110 group-hover:bg-light-primary-container dark:group-hover:bg-dark-primary-container group-hover:border-light-primary dark:group-hover:border-dark-primary">
+                <span class="material-symbols-outlined text-title-md text-light-primary dark:text-dark-primary group-hover:text-light-on-primary-container dark:group-hover:text-dark-on-primary-container" aria-hidden="true">play_arrow</span>
+              </span>
+            </div>
+            <div class="p-gutter-md flex-1 flex flex-col justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-1">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary dark:text-dark-primary uppercase">Sniper • 01:18</span>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">TRQUY — Chuỗi 4 Mạng Đỉnh Đồi</h3>
+              </div>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Bắn tỉa kiểm soát vòng bo 4</span>
+            </div>
+          </article>
+
+          <article data-cat="Clutch" class="hl-card group h-full rounded-md overflow-hidden border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container flex flex-col transition-[background-color,border-color] duration-state-change hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high hover:border-light-primary dark:hover:border-dark-primary">
+            <div class="relative overflow-hidden">
+              <img src="assets/levu.jpg" alt="VUSENPAI ném lựu" class="w-full h-48 object-cover transition-transform duration-surface-enter group-hover:scale-[1.04]">
+              <span class="play-badge absolute bottom-2.5 right-2.5 w-8 h-8 rounded-full bg-light-surface-container-lowest/90 dark:bg-dark-surface-container-lowest/90 border border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-center transition-[transform,border-color,background-color] duration-state-change group-hover:scale-110 group-hover:bg-light-primary-container dark:group-hover:bg-dark-primary-container group-hover:border-light-primary dark:group-hover:border-dark-primary">
+                <span class="material-symbols-outlined text-title-md text-light-primary dark:text-dark-primary group-hover:text-light-on-primary-container dark:group-hover:text-dark-on-primary-container" aria-hidden="true">play_arrow</span>
+              </span>
+            </div>
+            <div class="p-gutter-md flex-1 flex flex-col justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-1">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary dark:text-dark-primary uppercase">Clutch • 00:54</span>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">VUSENPAI — Lựu Đạn Quét Sạch Nhà Lầu</h3>
+              </div>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Xử lý góc hẹp 1v3</span>
+            </div>
+          </article>
+
+          <article data-cat="Booyah" class="hl-card group h-full rounded-md overflow-hidden border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container flex flex-col transition-[background-color,border-color] duration-state-change hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high hover:border-light-primary dark:hover:border-dark-primary">
+            <div class="relative overflow-hidden">
+              <img src="assets/giakhanh.jpg" alt="GKHANH đẩy giao tranh" class="w-full h-48 object-cover transition-transform duration-surface-enter group-hover:scale-[1.04]">
+              <span class="play-badge absolute bottom-2.5 right-2.5 w-8 h-8 rounded-full bg-light-surface-container-lowest/90 dark:bg-dark-surface-container-lowest/90 border border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-center transition-[transform,border-color,background-color] duration-state-change group-hover:scale-110 group-hover:bg-light-primary-container dark:group-hover:bg-dark-primary-container group-hover:border-light-primary dark:group-hover:border-dark-primary">
+                <span class="material-symbols-outlined text-title-md text-light-primary dark:text-dark-primary group-hover:text-light-on-primary-container dark:group-hover:text-dark-on-primary-container" aria-hidden="true">play_arrow</span>
+              </span>
+            </div>
+            <div class="p-gutter-md flex-1 flex flex-col justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-1">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary dark:text-dark-primary uppercase">Booyah • 02:10</span>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">GKHANH &amp; FEARLESS — Phá Vòng Vây</h3>
+              </div>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Đẩy cánh tốc độ cao Đảo Sa Mạc</span>
+            </div>
+          </article>
+
+          <article data-cat="Sniper" class="hl-card group h-full rounded-md overflow-hidden border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container flex flex-col transition-[background-color,border-color] duration-state-change hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high hover:border-light-primary dark:hover:border-dark-primary">
+            <div class="relative overflow-hidden">
+              <img src="assets/cholibi.jpg" alt="CHOLIBI bắn tỉa" class="w-full h-48 object-cover transition-transform duration-surface-enter group-hover:scale-[1.04]">
+              <span class="play-badge absolute bottom-2.5 right-2.5 w-8 h-8 rounded-full bg-light-surface-container-lowest/90 dark:bg-dark-surface-container-lowest/90 border border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-center transition-[transform,border-color,background-color] duration-state-change group-hover:scale-110 group-hover:bg-light-primary-container dark:group-hover:bg-dark-primary-container group-hover:border-light-primary dark:group-hover:border-dark-primary">
+                <span class="material-symbols-outlined text-title-md text-light-primary dark:text-dark-primary group-hover:text-light-on-primary-container dark:group-hover:text-dark-on-primary-container" aria-hidden="true">play_arrow</span>
+              </span>
+            </div>
+            <div class="p-gutter-md flex-1 flex flex-col justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-1">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary dark:text-dark-primary uppercase">Sniper • 01:05</span>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">CHOLIBI — Hạ Gục Từ Cự Ly 180m</h3>
+              </div>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Hỗ trợ đồng đội giữ nhà chính</span>
+            </div>
+          </article>
+
+          <article data-cat="Clutch" class="hl-card group h-full rounded-md overflow-hidden border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container flex flex-col transition-[background-color,border-color] duration-state-change hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high hover:border-light-primary dark:hover:border-dark-primary">
+            <div class="relative overflow-hidden">
+              <img src="assets/huy.jpg" alt="TRANHUY mở giao tranh" class="w-full h-48 object-cover transition-transform duration-surface-enter group-hover:scale-[1.04]">
+              <span class="play-badge absolute bottom-2.5 right-2.5 w-8 h-8 rounded-full bg-light-surface-container-lowest/90 dark:bg-dark-surface-container-lowest/90 border border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-center transition-[transform,border-color,background-color] duration-state-change group-hover:scale-110 group-hover:bg-light-primary-container dark:group-hover:bg-dark-primary-container group-hover:border-light-primary dark:group-hover:border-dark-primary">
+                <span class="material-symbols-outlined text-title-md text-light-primary dark:text-dark-primary group-hover:text-light-on-primary-container dark:group-hover:text-dark-on-primary-container" aria-hidden="true">play_arrow</span>
+              </span>
+            </div>
+            <div class="p-gutter-md flex-1 flex flex-col justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-1">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary dark:text-dark-primary uppercase">Clutch • 01:32</span>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">TRANHUY — Quadra Kill Thung Lũng</h3>
+              </div>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Giao tranh cự ly gần</span>
+            </div>
+          </article>
+
+          <article data-cat="Booyah" class="hl-card group h-full rounded-md overflow-hidden border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container flex flex-col transition-[background-color,border-color] duration-state-change hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high hover:border-light-primary dark:hover:border-dark-primary">
+            <div class="relative overflow-hidden">
+              <img src="assets/nhutdong.jpg" alt="NHUTDONG hỗ trợ" class="w-full h-48 object-cover transition-transform duration-surface-enter group-hover:scale-[1.04]">
+              <span class="play-badge absolute bottom-2.5 right-2.5 w-8 h-8 rounded-full bg-light-surface-container-lowest/90 dark:bg-dark-surface-container-lowest/90 border border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-center transition-[transform,border-color,background-color] duration-state-change group-hover:scale-110 group-hover:bg-light-primary-container dark:group-hover:bg-dark-primary-container group-hover:border-light-primary dark:group-hover:border-dark-primary">
+                <span class="material-symbols-outlined text-title-md text-light-primary dark:text-dark-primary group-hover:text-light-on-primary-container dark:group-hover:text-dark-on-primary-container" aria-hidden="true">play_arrow</span>
+              </span>
+            </div>
+            <div class="p-gutter-md flex-1 flex flex-col justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-1">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary dark:text-dark-primary uppercase">Booyah • 01:47</span>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">NHUTDONG &amp; YAMAL — Giữ Cứ Điểm</h3>
+              </div>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Che chắn &amp; hồi sinh đồng đội bo 5</span>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <!-- Shared App Shell Footer -->
+    <footer class="border-t border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest">
+      <div class="max-w-[1200px] mx-auto px-gutter-md lg:px-page-margin py-gutter-lg flex flex-col sm:flex-row items-center justify-between gap-gutter-md">
+        <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">© 2026 RỒNG LỬA ESP. All Rights Reserved.</span>
+        <div class="flex items-center gap-gutter-md">
+          <a href="gia-nhap.html" data-design-text-token="label-lg" class="font-label text-label-lg text-light-primary dark:text-dark-primary hover:underline">Đăng ký gia nhập</a>
+          <a href="index.html" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">Lên đầu trang</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const chips = document.querySelectorAll('.hl-chip');
+      const cards = document.querySelectorAll('.hl-card');
+      chips.forEach((chip) => {
+        chip.addEventListener('click', () => {
+          const cat = chip.getAttribute('data-cat');
+          chips.forEach((c) => {
+            const active = c === chip;
+            c.setAttribute('aria-pressed', active ? 'true' : 'false');
+            c.className = active
+              ? 'hl-chip px-4 py-1.5 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-lg transition-colors duration-state-change'
+              : 'hl-chip px-4 py-1.5 rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface font-label text-label-lg hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high transition-colors duration-state-change';
+          });
+          let visibleIdx = 0;
+          cards.forEach((card) => {
+            const show = cat === 'all' || card.getAttribute('data-cat') === cat;
+            card.hidden = !show;
+            card.classList.remove('card-reveal');
+            card.style.animationDelay = '';
+            if (show && !reducedMotion) {
+              void card.offsetWidth;
+              card.style.animationDelay = Math.min(visibleIdx * 30, 180) + 'ms';
+              card.classList.add('card-reveal');
+              visibleIdx++;
+            }
+          });
+        });
+      });
+    })();
+  </script>
+  <!-- Nhạc nền Who I Am (giữ từ web Rồng Lửa cũ) -->
+  <audio id="bg-music" loop>
+    <source src="assets/who-i-am.mp3" type="audio/mpeg">
+  </audio>
+  <button id="music-btn" type="button" aria-label="Bật hoặc tắt nhạc nền"
+    class="fixed bottom-5 right-5 z-50 inline-flex items-center gap-2 px-4 py-2 rounded-full border border-dark-primary/60 bg-dark-surface-container-lowest/90 backdrop-blur text-dark-on-surface font-label text-label-sm uppercase tracking-wider shadow-lg hover:bg-dark-primary-container hover:text-dark-on-primary-container transition-colors duration-state-change">
+    <span class="material-symbols-outlined text-title-md" aria-hidden="true">music_off</span>
+    <span id="music-label">OFF</span>
+  </button>
+  <script>
+    (function () {
+      const music = document.getElementById('bg-music');
+      const btn = document.getElementById('music-btn');
+      const label = document.getElementById('music-label');
+      const icon = btn ? btn.querySelector('.material-symbols-outlined') : null;
+      if (!music || !btn) return;
+
+      function setUi(playing) {
+        if (label) label.textContent = playing ? 'ON' : 'OFF';
+        if (icon) icon.textContent = playing ? 'volume_up' : 'music_off';
+      }
+
+      btn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        if (music.paused) {
+          music.play().then(function () { setUi(true); }).catch(function () {});
+        } else {
+          music.pause();
+          setUi(false);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
