@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="vi" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Concept: Tactical Pro Arena — Rồng Lửa ESP</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    @keyframes heroFadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes heroMediaIn {
+      from { opacity: 0; transform: scale(0.985); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    @keyframes cardReveal {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .hero-stagger-1 { animation: heroFadeUp 220ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .hero-stagger-2 { animation: heroFadeUp 220ms cubic-bezier(0.22, 1, 0.36, 1) 60ms both; }
+    .hero-stagger-3 { animation: heroFadeUp 220ms cubic-bezier(0.22, 1, 0.36, 1) 120ms both; }
+    .hero-stagger-4 { animation: heroFadeUp 220ms cubic-bezier(0.22, 1, 0.36, 1) 180ms both; }
+    .hero-media-enter { animation: heroMediaIn 260ms cubic-bezier(0.22, 1, 0.36, 1) 100ms both; }
+    .card-reveal { animation: cardReveal 220ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .crest-sheen { position: relative; overflow: hidden; }
+    .crest-sheen::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(115deg, transparent 30%, rgba(255, 250, 249, 0.32) 50%, transparent 70%);
+      transform: translateX(-130%);
+      transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+    .group:hover .crest-sheen::after,
+    .crest-sheen:hover::after {
+      transform: translateX(130%);
+    }
+    .player-card img {
+      transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .player-card:hover img {
+      transform: scale(1.06);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .hero-stagger-1, .hero-stagger-2, .hero-stagger-3, .hero-stagger-4, .hero-media-enter, .card-reveal {
+        animation: none !important;
+      }
+      .crest-sheen::after { display: none; transition: none !important; }
+      .player-card, .player-card img { transition: none !important; }
+    }
+  </style>
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+    <!-- Top Navigation -->
+    <header class="sticky top-0 z-30 border-b border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest">
+      <div class="max-w-[1200px] mx-auto px-gutter-md lg:px-page-margin h-16 flex items-center justify-between gap-gutter-md">
+        <a href="#top" class="group flex items-center gap-gutter-sm shrink-0">
+          <span class="crest-sheen inline-block w-9 h-9 rounded-sm border border-light-outline-variant dark:border-dark-outline-variant shrink-0">
+            <img src="assets/logochinhmoinhat.jpg" alt="Logo Rồng Lửa ESP" class="w-full h-full object-cover">
+          </span>
+          <span data-design-text-token="title-md" class="font-title text-title-md text-light-primary dark:text-dark-primary tracking-wide uppercase">RỒNG LỬA ESP</span>
+        </a>
+
+        <nav class="hidden md:flex items-center gap-gutter-lg" aria-label="Điều hướng chính">
+          <a href="#top" data-design-text-token="label-lg" class="font-label text-label-lg text-light-primary dark:text-dark-primary uppercase">Trang Chủ</a>
+          <a href="#leaders" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface uppercase transition-colors duration-state-change">Lãnh Đạo</a>
+          <a href="#army" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface uppercase transition-colors duration-state-change">Quân Đoàn</a>
+          <a href="highlight.html" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface uppercase transition-colors duration-state-change">Highlight</a>
+          <a href="thanh-tich.html" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface uppercase transition-colors duration-state-change">Thành Tích</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm">
+          <a href="gia-nhap.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-lg uppercase tracking-wider transition-colors duration-state-change ease-state-change hover:bg-light-primary dark:hover:bg-dark-primary dark:hover:text-dark-on-primary">
+            <span data-design-text-token="label-lg">Gia Nhập</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main id="top" class="flex-1">
+      <!-- Asymmetric Split Hero -->
+      <section class="border-b border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface">
+        <div class="max-w-[1200px] mx-auto px-gutter-md lg:px-page-margin py-gutter-xl lg:py-section grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+          <div class="lg:col-span-6 flex flex-col gap-gutter-lg">
+            <div class="hero-stagger-1 flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-title-md text-light-primary dark:text-dark-primary" aria-hidden="true">local_fire_department</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary dark:text-dark-primary uppercase tracking-widest">ONE • FOR • ALL</span>
+            </div>
+
+            <h1 data-design-text-token="display-lg" class="hero-stagger-2 font-display text-display-lg-mobile lg:text-display-lg text-light-on-surface dark:text-dark-on-surface uppercase text-balance">
+              FIRE DRAGON ESP
+            </h1>
+
+            <p data-design-text-token="body-lg" class="hero-stagger-3 font-body text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant max-w-prose text-pretty">
+              Quân đoàn Free Fire &amp; Esports Rồng Lửa — nơi hội tụ kỷ luật chiến thuật, bản lĩnh thi đấu và tinh thần đồng đội không lùi bước.
+            </p>
+
+            <div class="hero-stagger-3 flex flex-wrap items-center gap-gutter-md">
+              <a id="join" href="gia-nhap.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-lg uppercase tracking-wider transition-colors duration-state-change ease-state-change hover:bg-light-primary dark:hover:bg-dark-primary dark:hover:text-dark-on-primary">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">local_fire_department</span>
+                <span data-design-text-token="label-lg">GIA NHẬP QUÂN ĐOÀN</span>
+              </a>
+              <a href="#army" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface font-label text-label-lg uppercase tracking-wider hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">XEM ĐỘI HÌNH</span>
+              </a>
+            </div>
+
+            <!-- Tactical Stats Strip -->
+            <div class="hero-stagger-4 grid grid-cols-3 gap-gutter-md pt-gutter-md border-t border-light-outline-variant dark:border-dark-outline-variant">
+              <div class="flex flex-col gap-1">
+                <span data-design-text-token="headline-sm" data-count-target="14" class="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface tabular-nums">14</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase">Honor Frame</span>
+              </div>
+              <div class="flex flex-col gap-1">
+                <span data-design-text-token="headline-sm" data-count-target="28" data-count-suffix="+" class="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface tabular-nums">28+</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase">Quân Đoàn</span>
+              </div>
+              <div class="flex flex-col gap-1">
+                <span data-design-text-token="headline-sm" data-count-target="7" data-count-pad="2" class="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface tabular-nums">07</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase">Tiểu Đội</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6 hero-media-enter">
+            <div class="group relative rounded-md overflow-hidden border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low">
+              <img src="assets/lineuphdpl3.jpg" alt="Chiến trường Rồng Lửa ESP" class="w-full h-80 lg:h-[420px] object-cover transition-transform duration-surface-enter group-hover:scale-[1.02]">
+              <div class="p-gutter-md bg-light-surface-container dark:bg-dark-surface-container border-t border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between gap-gutter-md">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="crest-sheen inline-block w-10 h-10 rounded-sm border border-light-outline-variant dark:border-dark-outline-variant shrink-0">
+                    <img src="assets/logochinhmoinhat.jpg" alt="Huy hiệu Rồng Lửa" class="w-full h-full object-cover">
+                  </span>
+                  <div class="flex flex-col">
+                    <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Mùa Giải 2026</span>
+                    <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Đang mở tuyển Sniper &amp; Rusher</span>
+                  </div>
+                </div>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary dark:text-dark-primary uppercase">ACTIVE</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- HONOR FRAME Section -->
+      <section id="leaders" class="py-gutter-xl lg:py-section border-b border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest">
+        <div class="max-w-[1200px] mx-auto px-gutter-md lg:px-page-margin flex flex-col gap-gutter-lg">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-title-md text-light-primary dark:text-dark-primary" aria-hidden="true">military_tech</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary dark:text-dark-primary uppercase tracking-wider">Đội hình nòng cốt</span>
+              </div>
+              <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface dark:text-dark-on-surface uppercase">HONOR FRAME</h2>
+            </div>
+
+            <!-- Interactive Role Filter Chips -->
+            <div id="role-filters" class="flex flex-wrap items-center gap-gutter-sm" role="group" aria-label="Lọc theo vai trò">
+              <button type="button" data-role="all" aria-pressed="true" class="filter-chip inline-flex items-center px-4 py-1.5 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-lg transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">Tất cả (14)</span>
+              </button>
+              <button type="button" data-role="Leader" aria-pressed="false" class="filter-chip inline-flex items-center px-4 py-1.5 rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface font-label text-label-lg hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">Leader</span>
+              </button>
+              <button type="button" data-role="Sniper" aria-pressed="false" class="filter-chip inline-flex items-center px-4 py-1.5 rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface font-label text-label-lg hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">Sniper</span>
+              </button>
+              <button type="button" data-role="Rusher" aria-pressed="false" class="filter-chip inline-flex items-center px-4 py-1.5 rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface font-label text-label-lg hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">Rusher</span>
+              </button>
+              <button type="button" data-role="Bomber" aria-pressed="false" class="filter-chip inline-flex items-center px-4 py-1.5 rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface font-label text-label-lg hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">Bomber</span>
+              </button>
+              <button type="button" data-role="Tanker" aria-pressed="false" class="filter-chip inline-flex items-center px-4 py-1.5 rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface font-label text-label-lg hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">Tanker</span>
+              </button>
+              <button type="button" data-role="Support" aria-pressed="false" class="filter-chip inline-flex items-center px-4 py-1.5 rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface font-label text-label-lg hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">Support</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Roster Grid -->
+          <div id="honor-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md items-stretch">
+            <!-- Player Cards -->
+            <article data-player-role="Leader" class="player-card group h-full rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md flex items-center gap-gutter-md transition-[background-color,border-color] duration-state-change hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high hover:border-light-primary dark:hover:border-dark-primary">
+              <img src="assets/kawmdep.jpg" alt="KAWM" class="w-16 h-16 rounded-full object-cover object-top border-2 border-light-primary dark:border-dark-primary shrink-0">
+              <div class="flex flex-col gap-1 min-w-0">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">KAWM</h3>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary dark:text-dark-primary uppercase">Leader</span>
+              </div>
+            </article>
+
+            <article data-player-role="Bomber" class="player-card group h-full rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md flex items-center gap-gutter-md transition-[background-color,border-color] duration-state-change hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high hover:border-light-primary dark:hover:border-dark-primary">
+              <img src="assets/levu.jpg" alt="VUSENPAI" class="w-16 h-16 rounded-full object-cover object-top border border-light-outline-variant dark:border-dark-outline-variant shrink-0">
+              <div class="flex flex-col gap-1 min-w-0">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">VUSENPAI</h3>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase">Bomber</span>
+              </div>
+            </article>
+
+            <article data-player-role="Sniper" class="player-card group h-full rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md flex items-center gap-gutter-md transition-[background-color,border-color] duration-state-change hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high hover:border-light-primary dark:hover:border-dark-primary">
+              <img src="assets/tquy.jpg" alt="TRQUY" class="w-16 h-16 rounded-full object-cover object-top border border-light-outline-variant dark:border-dark-outline-variant shrink-0">
+              <div class="flex flex-col gap-1 min-w-0">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">TRQUY</h3>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase">Sniper</span>
+              </div>
+            </article>
+
+            <article data-player-role="Rusher" class="player-card group h-full rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md flex items-center gap-gutter-md transition-[background-color,border-color] duration-state-change hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high hover:border-light-primary dark:hover:border-dark-primary">
+              <img src="assets/vanmanh.jpg" alt="DELIMA" class="w-16 h-16 rounded-full object-cover object-top border border-light-outline-variant dark:border-dark-outline-variant shrink-0">
+              <div class="flex flex-col gap-1 min-w-0">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">DELIMA</h3>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase">Rusher</span>
+              </div>
+            </article>
+
+            <article data-player-role="Sniper" class="player-card group h-full rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md flex items-center gap-gutter-md transition-[background-color,border-color] duration-state-change hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high hover:border-light-primary dark:hover:border-dark-primary">
+              <img src="assets/bkhangnew.jpg" alt="BKHANG" class="w-16 h-16 rounded-full object-cover object-top border border-light-outline-variant dark:border-dark-outline-variant shrink-0">
+              <div class="flex flex-col gap-1 min-w-0">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">BKHANG</h3>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase">Sniper</span>
+              </div>
+            </article>
+
+            <article data-player-role="Sniper" class="player-card group h-full rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md flex items-center gap-gutter-md transition-[background-color,border-color] duration-state-change hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high hover:border-light-primary dark:hover:border-dark-primary">
+              <img src="assets/tkhang.jpg" alt="TKHANG" class="w-16 h-16 rounded-full object-cover object-top border border-light-outline-variant dark:border-dark-outline-variant shrink-0">
+              <div class="flex flex-col gap-1 min-w-0">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">TKHANG</h3>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase">Sniper</span>
+              </div>
+            </article>
+
+            <article data-player-role="Sniper" class="player-card group h-full rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md flex items-center gap-gutter-md transition-[background-color,border-color] duration-state-change hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high hover:border-light-primary dark:hover:border-dark-primary">
+              <img src="assets/trongtin.jpg" alt="TTIN" class="w-16 h-16 rounded-full object-cover object-top border border-light-outline-variant dark:border-dark-outline-variant shrink-0">
+              <div class="flex flex-col gap-1 min-w-0">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">TTIN</h3>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase">Sniper</span>
+              </div>
+            </article>
+
+            <article data-player-role="Rusher" class="player-card group h-full rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md flex items-center gap-gutter-md transition-[background-color,border-color] duration-state-change hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high hover:border-light-primary dark:hover:border-dark-primary">
+              <img src="assets/giakhanh.jpg" alt="GKHANH" class="w-16 h-16 rounded-full object-cover object-top border border-light-outline-variant dark:border-dark-outline-variant shrink-0">
+              <div class="flex flex-col gap-1 min-w-0">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">GKHANH</h3>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase">Rusher</span>
+              </div>
+            </article>
+
+            <article data-player-role="Sniper" class="player-card group h-full rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md flex items-center gap-gutter-md transition-[background-color,border-color] duration-state-change hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high hover:border-light-primary dark:hover:border-dark-primary">
+              <img src="assets/cholibi.jpg" alt="CHOLIBI" class="w-16 h-16 rounded-full object-cover object-top border border-light-outline-variant dark:border-dark-outline-variant shrink-0">
+              <div class="flex flex-col gap-1 min-w-0">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">CHOLIBI</h3>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase">Sniper</span>
+              </div>
+            </article>
+
+            <article data-player-role="Rusher" class="player-card group h-full rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md flex items-center gap-gutter-md transition-[background-color,border-color] duration-state-change hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high hover:border-light-primary dark:hover:border-dark-primary">
+              <img src="assets/minhtrirle.jpg" alt="FEARLESS" class="w-16 h-16 rounded-full object-cover object-top border border-light-outline-variant dark:border-dark-outline-variant shrink-0">
+              <div class="flex flex-col gap-1 min-w-0">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">FEARLESS</h3>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase">Rusher</span>
+              </div>
+            </article>
+
+            <article data-player-role="Sniper" class="player-card group h-full rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md flex items-center gap-gutter-md transition-[background-color,border-color] duration-state-change hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high hover:border-light-primary dark:hover:border-dark-primary">
+              <img src="assets/nguyencong.jpg" alt="NGCONG" class="w-16 h-16 rounded-full object-cover object-top border border-light-outline-variant dark:border-dark-outline-variant shrink-0">
+              <div class="flex flex-col gap-1 min-w-0">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">NGCONG</h3>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase">Sniper</span>
+              </div>
+            </article>
+
+            <article data-player-role="Tanker" class="player-card group h-full rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md flex items-center gap-gutter-md transition-[background-color,border-color] duration-state-change hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high hover:border-light-primary dark:hover:border-dark-primary">
+              <img src="assets/giabao.jpg" alt="YAMAL" class="w-16 h-16 rounded-full object-cover object-top border border-light-outline-variant dark:border-dark-outline-variant shrink-0">
+              <div class="flex flex-col gap-1 min-w-0">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">YAMAL</h3>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase">Tanker</span>
+              </div>
+            </article>
+
+            <article data-player-role="Rusher" class="player-card group h-full rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md flex items-center gap-gutter-md transition-[background-color,border-color] duration-state-change hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high hover:border-light-primary dark:hover:border-dark-primary">
+              <img src="assets/huy.jpg" alt="TRANHUY" class="w-16 h-16 rounded-full object-cover object-top border border-light-outline-variant dark:border-dark-outline-variant shrink-0">
+              <div class="flex flex-col gap-1 min-w-0">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">TRANHUY</h3>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase">Rusher</span>
+              </div>
+            </article>
+
+            <article data-player-role="Support" class="player-card group h-full rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md flex items-center gap-gutter-md transition-[background-color,border-color] duration-state-change hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high hover:border-light-primary dark:hover:border-dark-primary">
+              <img src="assets/nhutdong.jpg" alt="NHUTDONG" class="w-16 h-16 rounded-full object-cover object-top border border-light-outline-variant dark:border-dark-outline-variant shrink-0">
+              <div class="flex flex-col gap-1 min-w-0">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">NHUTDONG</h3>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase">Support</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- QUÂN ĐOÀN RỒNG LỬA Section -->
+      <section id="army" class="py-gutter-xl lg:py-section bg-light-surface dark:bg-dark-surface">
+        <div class="max-w-[1200px] mx-auto px-gutter-md lg:px-page-margin flex flex-col gap-gutter-lg">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-title-md text-light-primary dark:text-dark-primary" aria-hidden="true">swords</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary dark:text-dark-primary uppercase tracking-wider">Danh sách thành viên</span>
+              </div>
+              <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface dark:text-dark-on-surface uppercase">QUÂN ĐOÀN RỒNG LỬA</h2>
+            </div>
+
+            <div class="flex items-center gap-gutter-sm">
+              <button type="button" id="squad-prev" aria-label="Trang trước" class="inline-flex items-center justify-center w-10 h-10 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_left</span>
+              </button>
+              <span id="squad-page-label" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums px-2">1 / 2</span>
+              <button type="button" id="squad-next" aria-label="Trang tiếp" class="inline-flex items-center justify-center w-10 h-10 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_right</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Squad Grid Page 1 -->
+          <div id="squad-page-1" class="grid grid-cols-2 sm:grid-cols-4 gap-gutter-md">
+            <div class="rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md flex items-center justify-between">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">GOLD</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary dark:text-dark-primary tabular-nums">#01</span>
+            </div>
+            <div class="rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md flex items-center justify-between">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">NGUYỄN THÀNH</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary dark:text-dark-primary tabular-nums">#02</span>
+            </div>
+            <div class="rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md flex items-center justify-between">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">MINH THIỆN</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary dark:text-dark-primary tabular-nums">#03</span>
+            </div>
+            <div class="rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md flex items-center justify-between">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">LAM THIÊN</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary dark:text-dark-primary tabular-nums">#04</span>
+            </div>
+            <div class="rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md flex items-center justify-between">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">HOÀNG ANH</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary dark:text-dark-primary tabular-nums">#05</span>
+            </div>
+            <div class="rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md flex items-center justify-between">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">MẠNH ĐẠT</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary dark:text-dark-primary tabular-nums">#06</span>
+            </div>
+            <div class="rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md flex items-center justify-between">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">MINH QUÂN</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary dark:text-dark-primary tabular-nums">#07</span>
+            </div>
+            <div class="rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md flex items-center justify-between">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">QUANG ANH</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary dark:text-dark-primary tabular-nums">#08</span>
+            </div>
+          </div>
+
+          <!-- Squad Grid Page 2 -->
+          <div id="squad-page-2" hidden class="grid grid-cols-2 sm:grid-cols-4 gap-gutter-md">
+            <div class="rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md flex items-center justify-between">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">ĐỨC TÂN</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary dark:text-dark-primary tabular-nums">#09</span>
+            </div>
+            <div class="rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md flex items-center justify-between">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">PHÚC TÂM</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary dark:text-dark-primary tabular-nums">#10</span>
+            </div>
+            <div class="rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md flex items-center justify-between">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">GIA BẢO</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary dark:text-dark-primary tabular-nums">#11</span>
+            </div>
+            <div class="rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md flex items-center justify-between">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">THANH TÙNG</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary dark:text-dark-primary tabular-nums">#12</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest">
+      <div class="max-w-[1200px] mx-auto px-gutter-md lg:px-page-margin py-gutter-lg flex flex-col sm:flex-row items-center justify-between gap-gutter-md">
+        <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">© 2026 RỒNG LỬA ESP. All Rights Reserved.</span>
+        <div class="flex items-center gap-gutter-md">
+          <a href="gia-nhap.html" data-design-text-token="label-lg" class="font-label text-label-lg text-light-primary dark:text-dark-primary hover:underline">Đăng ký gia nhập</a>
+          <a href="#top" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">Lên đầu trang</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const chips = document.querySelectorAll('.filter-chip');
+      const cards = document.querySelectorAll('.player-card');
+
+      chips.forEach((chip) => {
+        chip.addEventListener('click', () => {
+          const selectedRole = chip.getAttribute('data-role');
+          chips.forEach((c) => {
+            const active = c === chip;
+            c.setAttribute('aria-pressed', active ? 'true' : 'false');
+            c.className = active
+              ? 'filter-chip inline-flex items-center px-4 py-1.5 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-lg transition-colors duration-state-change'
+              : 'filter-chip inline-flex items-center px-4 py-1.5 rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface font-label text-label-lg hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high transition-colors duration-state-change';
+          });
+          let visibleIdx = 0;
+          cards.forEach((card) => {
+            const role = card.getAttribute('data-player-role');
+            const show = selectedRole === 'all' || role === selectedRole;
+            card.hidden = !show;
+            card.classList.remove('card-reveal');
+            card.style.animationDelay = '';
+            if (show && !reducedMotion) {
+              void card.offsetWidth;
+              card.style.animationDelay = Math.min(visibleIdx * 25, 200) + 'ms';
+              card.classList.add('card-reveal');
+              visibleIdx++;
+            }
+          });
+        });
+      });
+
+      const counters = document.querySelectorAll('[data-count-target]');
+      if (counters.length && !reducedMotion && 'IntersectionObserver' in window) {
+        const animateCounter = (el) => {
+          if (el.dataset.counted) return;
+          el.dataset.counted = '1';
+          const target = parseInt(el.getAttribute('data-count-target'), 10);
+          const suffix = el.getAttribute('data-count-suffix') || '';
+          const pad = parseInt(el.getAttribute('data-count-pad') || '0', 10);
+          const duration = 550;
+          const start = performance.now();
+          const step = (now) => {
+            const progress = Math.min((now - start) / duration, 1);
+            const eased = 1 - Math.pow(1 - progress, 3);
+            const val = Math.round(target * eased);
+            const str = pad ? String(val).padStart(pad, '0') : String(val);
+            el.textContent = str + suffix;
+            if (progress < 1) requestAnimationFrame(step);
+          };
+          requestAnimationFrame(step);
+        };
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              animateCounter(entry.target);
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.2 });
+        counters.forEach((el) => observer.observe(el));
+      }
+
+      let page = 1;
+      const p1 = document.getElementById('squad-page-1');
+      const p2 = document.getElementById('squad-page-2');
+      const label = document.getElementById('squad-page-label');
+      const updatePage = () => {
+        p1.hidden = page !== 1;
+        p2.hidden = page !== 2;
+        label.textContent = page + ' / 2';
+      };
+      document.getElementById('squad-prev').addEventListener('click', () => {
+        page = page === 1 ? 2 : 1;
+        updatePage();
+      });
+      document.getElementById('squad-next').addEventListener('click', () => {
+        page = page === 2 ? 1 : 2;
+        updatePage();
+      });
+    })();
+  </script>
+  <!-- Nhạc nền Who I Am (giữ từ web Rồng Lửa cũ) -->
+  <audio id="bg-music" loop>
+    <source src="assets/who-i-am.mp3" type="audio/mpeg">
+  </audio>
+  <button id="music-btn" type="button" aria-label="Bật hoặc tắt nhạc nền"
+    class="fixed bottom-5 right-5 z-50 inline-flex items-center gap-2 px-4 py-2 rounded-full border border-dark-primary/60 bg-dark-surface-container-lowest/90 backdrop-blur text-dark-on-surface font-label text-label-sm uppercase tracking-wider shadow-lg hover:bg-dark-primary-container hover:text-dark-on-primary-container transition-colors duration-state-change">
+    <span class="material-symbols-outlined text-title-md" aria-hidden="true">music_off</span>
+    <span id="music-label">OFF</span>
+  </button>
+  <script>
+    (function () {
+      const music = document.getElementById('bg-music');
+      const btn = document.getElementById('music-btn');
+      const label = document.getElementById('music-label');
+      const icon = btn ? btn.querySelector('.material-symbols-outlined') : null;
+      if (!music || !btn) return;
+
+      function setUi(playing) {
+        if (label) label.textContent = playing ? 'ON' : 'OFF';
+        if (icon) icon.textContent = playing ? 'volume_up' : 'music_off';
+      }
+
+      btn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        if (music.paused) {
+          music.play().then(function () { setUi(true); }).catch(function () {});
+        } else {
+          music.pause();
+          setUi(false);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
