@@ -63,7 +63,7 @@
     }
   </style>
 </head>
-<body class="bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background font-body antialiased">
+<body class="bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background font-body antialiased pb-16 md:pb-0">
   <div class="min-h-screen flex flex-col">
     <!-- Top Navigation -->
     <header class="sticky top-0 z-30 border-b border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest">
@@ -489,12 +489,27 @@
       });
     })();
   </script>
+    <!-- Thanh điều hướng cố định dưới cùng dành cho điện thoại -->
+  <nav aria-label="Điều hướng di động" class="md:hidden fixed bottom-0 inset-x-0 z-40 flex items-stretch border-t border-dark-outline-variant bg-dark-surface-container-lowest/95 backdrop-blur">
+      <a href="index.html" class="flex-1 flex flex-col items-center justify-center gap-0.5 py-2 text-dark-primary border-t-2 border-dark-primary-container transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">home</span>
+        <span class="font-label text-[10px] uppercase tracking-wider leading-tight">Trang Chủ</span>
+      </a>      <a href="thanh-tich.html" class="flex-1 flex flex-col items-center justify-center gap-0.5 py-2 text-dark-on-surface-variant border-t-2 border-transparent hover:text-dark-on-surface transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">military_tech</span>
+        <span class="font-label text-[10px] uppercase tracking-wider leading-tight">Thành Tích</span>
+      </a>      <a href="highlight.html" class="flex-1 flex flex-col items-center justify-center gap-0.5 py-2 text-dark-on-surface-variant border-t-2 border-transparent hover:text-dark-on-surface transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">play_circle</span>
+        <span class="font-label text-[10px] uppercase tracking-wider leading-tight">Highlight</span>
+      </a>      <a href="gia-nhap.html" class="flex-1 flex flex-col items-center justify-center gap-0.5 py-2 text-dark-on-surface-variant border-t-2 border-transparent hover:text-dark-on-surface transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">local_fire_department</span>
+        <span class="font-label text-[10px] uppercase tracking-wider leading-tight">Gia Nhập</span>
+      </a>  </nav>
   <!-- Nhạc nền Who I Am (giữ từ web Rồng Lửa cũ) -->
   <audio id="bg-music" loop>
     <source src="assets/who-i-am.mp3" type="audio/mpeg">
   </audio>
   <button id="music-btn" type="button" aria-label="Bật hoặc tắt nhạc nền"
-    class="fixed bottom-5 right-5 z-50 inline-flex items-center gap-2 px-4 py-2 rounded-full border border-dark-primary/60 bg-dark-surface-container-lowest/90 backdrop-blur text-dark-on-surface font-label text-label-sm uppercase tracking-wider shadow-lg hover:bg-dark-primary-container hover:text-dark-on-primary-container transition-colors duration-state-change">
+    class="fixed bottom-20 md:bottom-5 right-4 md:right-5 z-50 inline-flex items-center gap-2 px-4 py-2 rounded-full border border-dark-primary/60 bg-dark-surface-container-lowest/90 backdrop-blur text-dark-on-surface font-label text-label-sm uppercase tracking-wider shadow-lg hover:bg-dark-primary-container hover:text-dark-on-primary-container transition-colors duration-state-change">
     <span class="material-symbols-outlined text-title-md" aria-hidden="true">music_off</span>
     <span id="music-label">OFF</span>
   </button>
