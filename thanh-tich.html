@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="vi" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thành Tích — Rồng Lửa ESP</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    @keyframes heroFadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes heroMediaIn {
+      from { opacity: 0; transform: scale(0.985); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    @keyframes cardReveal {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .hero-stagger-1 { animation: heroFadeUp 220ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .hero-stagger-2 { animation: heroFadeUp 220ms cubic-bezier(0.22, 1, 0.36, 1) 60ms both; }
+    .hero-stagger-3 { animation: heroFadeUp 220ms cubic-bezier(0.22, 1, 0.36, 1) 120ms both; }
+    .hero-stagger-4 { animation: heroFadeUp 220ms cubic-bezier(0.22, 1, 0.36, 1) 180ms both; }
+    .hero-media-enter { animation: heroMediaIn 260ms cubic-bezier(0.22, 1, 0.36, 1) 100ms both; }
+    .card-reveal { animation: cardReveal 220ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .crest-sheen { position: relative; overflow: hidden; }
+    .crest-sheen::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(115deg, transparent 30%, rgba(255, 250, 249, 0.32) 50%, transparent 70%);
+      transform: translateX(-130%);
+      transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+    .group:hover .crest-sheen::after,
+    .crest-sheen:hover::after {
+      transform: translateX(130%);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .hero-stagger-1, .hero-stagger-2, .hero-stagger-3, .hero-stagger-4, .hero-media-enter, .card-reveal {
+        animation: none !important;
+      }
+      .crest-sheen::after { display: none; transition: none !important; }
+    }
+  </style>
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+    <!-- Shared App Shell Header (verbatim parity with Trang Chủ) -->
+    <header class="sticky top-0 z-30 border-b border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest">
+      <div class="max-w-[1200px] mx-auto px-gutter-md lg:px-page-margin h-16 flex items-center justify-between gap-gutter-md">
+        <a href="index.html" class="group flex items-center gap-gutter-sm shrink-0">
+          <span class="crest-sheen inline-block w-9 h-9 rounded-sm border border-light-outline-variant dark:border-dark-outline-variant shrink-0">
+            <img src="assets/logochinhmoinhat.jpg" alt="Logo Rồng Lửa ESP" class="w-full h-full object-cover">
+          </span>
+          <span data-design-text-token="title-md" class="font-title text-title-md text-light-primary dark:text-dark-primary tracking-wide uppercase">RỒNG LỬA ESP</span>
+        </a>
+
+        <nav class="hidden md:flex items-center gap-gutter-lg" aria-label="Điều hướng chính">
+          <a href="index.html" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface uppercase transition-colors duration-state-change">Trang Chủ</a>
+          <a href="index.html#leaders" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface uppercase transition-colors duration-state-change">Lãnh Đạo</a>
+          <a href="index.html#army" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface uppercase transition-colors duration-state-change">Quân Đoàn</a>
+          <a href="highlight.html" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface uppercase transition-colors duration-state-change">Highlight</a>
+          <a href="index.html" data-design-text-token="label-lg" class="font-label text-label-lg text-light-primary dark:text-dark-primary uppercase">Thành Tích</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm">
+          <a href="gia-nhap.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-lg uppercase tracking-wider transition-colors duration-state-change ease-state-change hover:bg-light-primary dark:hover:bg-dark-primary dark:hover:text-dark-on-primary">
+            <span data-design-text-token="label-lg">Gia Nhập</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main id="top" class="flex-1">
+      <!-- Trophy Hero & Summary -->
+      <section class="border-b border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-gutter-xl">
+        <div class="max-w-[1200px] mx-auto px-gutter-md lg:px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+          <div class="lg:col-span-7 flex flex-col gap-gutter-md">
+            <div class="hero-stagger-1 flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-title-md text-light-primary dark:text-dark-primary" aria-hidden="true">emoji_events</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary dark:text-dark-primary uppercase tracking-widest">BẢNG VÀNG DANH DỰ</span>
+            </div>
+            <h1 data-design-text-token="headline-lg" class="hero-stagger-2 font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface dark:text-dark-on-surface uppercase">THÀNH TÍCH QUÂN ĐOÀN</h1>
+            <p data-design-text-token="body-lg" class="hero-stagger-3 font-body text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant max-w-prose text-pretty">
+              Dấu ấn qua các giải đấu giao hữu, cúp quân đoàn và đấu trường cộng đồng của Rồng Lửa ESP.
+            </p>
+
+            <div class="hero-stagger-4 grid grid-cols-2 sm:grid-cols-4 gap-gutter-md pt-gutter-sm">
+              <div class="rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md flex flex-col gap-1">
+                <span data-design-text-token="headline-sm" data-count-target="3" data-count-pad="2" class="font-headline text-headline-sm text-light-primary dark:text-dark-primary tabular-nums">03</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase">Vô Địch</span>
+              </div>
+              <div class="rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md flex flex-col gap-1">
+                <span data-design-text-token="headline-sm" data-count-target="5" data-count-pad="2" class="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface tabular-nums">05</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase">Á Quân</span>
+              </div>
+              <div class="rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md flex flex-col gap-1">
+                <span data-design-text-token="headline-sm" data-count-target="18" data-count-pad="2" class="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface tabular-nums">18</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase">Booyah Giải</span>
+              </div>
+              <div class="rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md flex flex-col gap-1">
+                <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface tabular-nums">TOP 4</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase">BXH Khu Vực</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-media-enter lg:col-span-5 rounded-md overflow-hidden border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low">
+            <img src="assets/lineuphdpl3.jpg" alt="Cúp vô địch Rồng Lửa ESP" class="w-full h-64 lg:h-72 object-cover">
+          </div>
+        </div>
+      </section>
+
+      <!-- Tournament History Table -->
+      <section class="py-gutter-xl lg:py-section bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest">
+        <div class="max-w-[1200px] mx-auto px-gutter-md lg:px-page-margin flex flex-col gap-gutter-lg">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+            <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface uppercase">LỊCH SỬ GIẢI ĐẤU</h2>
+            <div class="flex items-center gap-gutter-sm">
+              <button type="button" data-season="all" aria-pressed="true" class="season-chip px-4 py-1.5 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-lg">
+                <span data-design-text-token="label-lg">Tất cả</span>
+              </button>
+              <button type="button" data-season="2026" aria-pressed="false" class="season-chip px-4 py-1.5 rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface font-label text-label-lg">
+                <span data-design-text-token="label-lg">2026</span>
+              </button>
+              <button type="button" data-season="2025" aria-pressed="false" class="season-chip px-4 py-1.5 rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface font-label text-label-lg">
+                <span data-design-text-token="label-lg">2025</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="rounded-md border border-light-outline-variant dark:border-dark-outline-variant overflow-hidden bg-light-surface-container dark:bg-dark-surface-container">
+            <div class="divide-y divide-light-outline-variant dark:divide-dark-outline-variant">
+              <div data-season="2026" class="tourney-row p-gutter-md lg:px-gutter-lg flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-md">
+                  <span class="px-3 py-1 rounded bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-sm uppercase">Hạng 1</span>
+                  <div>
+                    <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Fire Dragon Winter Cup</h3>
+                    <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">MVP: KAWM • 4 Booyah</span>
+                  </div>
+                </div>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">12/2026</span>
+              </div>
+
+              <div data-season="2026" class="tourney-row p-gutter-md lg:px-gutter-lg flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-md">
+                  <span class="px-3 py-1 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface font-label text-label-sm uppercase">Hạng 2</span>
+                  <div>
+                    <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Giải Giao Hữu Quân Đoàn Miền Nam</h3>
+                    <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">MVP: TRQUY • 68 Kills</span>
+                  </div>
+                </div>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">10/2026</span>
+              </div>
+
+              <div data-season="2026" class="tourney-row p-gutter-md lg:px-gutter-lg flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-md">
+                  <span class="px-3 py-1 rounded bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-sm uppercase">Hạng 1</span>
+                  <div>
+                    <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Đấu Trường Sinh Tồn Cộng Đồng #08</h3>
+                    <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">MVP: DELIMA • 3 Booyah</span>
+                  </div>
+                </div>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">08/2026</span>
+              </div>
+
+              <div data-season="2025" class="tourney-row p-gutter-md lg:px-gutter-lg flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-md">
+                  <span class="px-3 py-1 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface font-label text-label-sm uppercase">Top 3</span>
+                  <div>
+                    <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Free Fire Clan Clash 2025</h3>
+                    <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">MVP: VUSENPAI • 52 Kills</span>
+                  </div>
+                </div>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">11/2025</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Shared App Shell Footer -->
+    <footer class="border-t border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest">
+      <div class="max-w-[1200px] mx-auto px-gutter-md lg:px-page-margin py-gutter-lg flex flex-col sm:flex-row items-center justify-between gap-gutter-md">
+        <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">© 2026 RỒNG LỬA ESP. All Rights Reserved.</span>
+        <div class="flex items-center gap-gutter-md">
+          <a href="gia-nhap.html" data-design-text-token="label-lg" class="font-label text-label-lg text-light-primary dark:text-dark-primary hover:underline">Đăng ký gia nhập</a>
+          <a href="index.html" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">Lên đầu trang</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const chips = document.querySelectorAll('.season-chip');
+      const rows = document.querySelectorAll('.tourney-row');
+      chips.forEach((chip) => {
+        chip.addEventListener('click', () => {
+          const season = chip.getAttribute('data-season');
+          chips.forEach((c) => {
+            const active = c === chip;
+            c.setAttribute('aria-pressed', active ? 'true' : 'false');
+            c.className = active
+              ? 'season-chip px-4 py-1.5 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-lg transition-colors duration-state-change'
+              : 'season-chip px-4 py-1.5 rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change';
+          });
+          let visibleIdx = 0;
+          rows.forEach((row) => {
+            const show = season === 'all' || row.getAttribute('data-season') === season;
+            row.hidden = !show;
+            row.classList.remove('card-reveal');
+            row.style.animationDelay = '';
+            if (show && !reducedMotion) {
+              void row.offsetWidth;
+              row.style.animationDelay = Math.min(visibleIdx * 30, 150) + 'ms';
+              row.classList.add('card-reveal');
+              visibleIdx++;
+            }
+          });
+        });
+      });
+
+      const counters = document.querySelectorAll('[data-count-target]');
+      if (counters.length && !reducedMotion && 'IntersectionObserver' in window) {
+        const animateCounter = (el) => {
+          if (el.dataset.counted) return;
+          el.dataset.counted = '1';
+          const target = parseInt(el.getAttribute('data-count-target'), 10);
+          const suffix = el.getAttribute('data-count-suffix') || '';
+          const pad = parseInt(el.getAttribute('data-count-pad') || '0', 10);
+          const duration = 550;
+          const start = performance.now();
+          const step = (now) => {
+            const progress = Math.min((now - start) / duration, 1);
+            const eased = 1 - Math.pow(1 - progress, 3);
+            const val = Math.round(target * eased);
+            const str = pad ? String(val).padStart(pad, '0') : String(val);
+            el.textContent = str + suffix;
+            if (progress < 1) requestAnimationFrame(step);
+          };
+          requestAnimationFrame(step);
+        };
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              animateCounter(entry.target);
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.2 });
+        counters.forEach((el) => observer.observe(el));
+      }
+    })();
+  </script>
+  <!-- Nhạc nền Who I Am (giữ từ web Rồng Lửa cũ) -->
+  <audio id="bg-music" loop>
+    <source src="assets/who-i-am.mp3" type="audio/mpeg">
+  </audio>
+  <button id="music-btn" type="button" aria-label="Bật hoặc tắt nhạc nền"
+    class="fixed bottom-5 right-5 z-50 inline-flex items-center gap-2 px-4 py-2 rounded-full border border-dark-primary/60 bg-dark-surface-container-lowest/90 backdrop-blur text-dark-on-surface font-label text-label-sm uppercase tracking-wider shadow-lg hover:bg-dark-primary-container hover:text-dark-on-primary-container transition-colors duration-state-change">
+    <span class="material-symbols-outlined text-title-md" aria-hidden="true">music_off</span>
+    <span id="music-label">OFF</span>
+  </button>
+  <script>
+    (function () {
+      const music = document.getElementById('bg-music');
+      const btn = document.getElementById('music-btn');
+      const label = document.getElementById('music-label');
+      const icon = btn ? btn.querySelector('.material-symbols-outlined') : null;
+      if (!music || !btn) return;
+
+      function setUi(playing) {
+        if (label) label.textContent = playing ? 'ON' : 'OFF';
+        if (icon) icon.textContent = playing ? 'volume_up' : 'music_off';
+      }
+
+      btn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        if (music.paused) {
+          music.play().then(function () { setUi(true); }).catch(function () {});
+        } else {
+          music.pause();
+          setUi(false);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
